@@ -1,0 +1,148 @@
+<div class="container">
+    <div class="card">
+        <div class="card-body">
+            <h2>Add user</h2>
+            <form [formGroup]="userform" (ngSubmit)="onusersubmit()">
+
+                <div class="form-group">
+                    <label for="username">username<sup>*</sup></label>
+                    <input formControlName="username" type="text" class="form-control">
+                    <strong class="text-danger" *ngIf="f['username'].touched && f['username'].hasError('required')">
+                        username is required field<sup>*</sup>
+                    </strong>
+                </div>
+                <div class="form-group">
+                    <label for="userRole">UserRole<sup>*</sup></label>
+                    <select formControlName="userRole" type="text" class="form-control">
+                        <option value="Admin">Admin</option>
+                        <option value="candidate">candidate</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="profileDiscription">profileDiscription<sup>*</sup></label>
+                    <textarea formControlName="profileDiscription" type="text" class="form-control">
+            </textarea>
+                    <strong class="text-danger"
+                        *ngIf="f['profileDiscription'].touched && f['profileDiscription'].hasError('required')">
+                        profileDiscription is required field<sup>*</sup>
+                    </strong>
+                </div>
+                <div class="form-group">
+                    <label for="experienceYears">experienceofyears<sup>*</sup></label>
+                    <select formControlName="experienceYears" type="text" class="form-control">
+                        <option value="1 to 3">1 to 3</option>
+                        <option value="3 to 5">3 to 5</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <!-- <label for="profileimage">profileimage<sup>*</sup></label>
+                    <input (click)="onimg($event)" formControlName="profileimage"
+                     type="file" class="form-control"> -->
+                     <label for="profileImg">profileImage<sup>*</sup></label>
+                    <input formControlName="profileImg"
+                     type="text" class="form-control">
+
+                    <strong class="text-danger"
+                        *ngIf="f['profileImg'].touched && f['profileImg'].hasError('required')">
+                        profileimage is required field<sup>*</sup>
+                    </strong>
+                </div>
+                <div class="form-group">
+                    <label for="isactive">isactive<sup>*</sup></label>
+                    <select formControlName="isactive" type="text" class="form-control">
+                        <option [ngValue]="true">yes</option>
+                        <option [ngValue]="false">no</option>
+                    </select>
+                </div>
+                <div class="row" formGroupName="address">
+                    <div class="col-md-6" formGroupName="current">
+                        <h4>
+                            Current Address
+                        </h4>
+                        <div class="form-group">
+                            <label for="country">Country* </label>
+                            <select id="country" formControlName="country" class="form-control" type="text">
+                                <option *ngFor="let countr of countries "
+                                [value]="countr.name">{{countr.name}}</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="state">State*</label>
+                            <input type="text" formControlName="state" class="form-control">
+                        </div>
+                         <div class="form-group">
+                            <label for="city">City*</label>
+                            <input type="text" formControlName="city" class="form-control">
+                        </div>
+                         <div class="form-group">
+                            <label for="zipcode">Zipcode*</label>
+                            <input type="text" formControlName="zipcode" class="form-control">
+                        </div>
+
+                    </div>
+                    <div class="col-md-6" formGroupName="permanent">
+                        <h4>
+                            Permanent Address
+                        </h4>
+                        <div class="form-group">
+                            <label for="country">Country* </label>
+                            <select id="country" formControlName="country" class="form-control" type="text">
+                                <option *ngFor="let countr of countries "
+                                [value]="countr.name">{{countr.name}}</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="state">State*</label>
+                            <input type="text" formControlName="state" class="form-control">
+                        </div>
+                         <div class="form-group">
+                            <label for="city">City*</label>
+                            <input type="text" formControlName="city" class="form-control">
+                        </div>
+                         <div class="form-group">
+                            <label for="zipcode">Zipcode*</label>
+                            <input type="text" formControlName="zipcode" class="form-control">
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="isaddsame">
+                        <input type="checkbox" formControlName="isaddsame" id="isaddsame" [disabled]="!f['address'].get('current')?.valid"/>
+                        Is Address Same</label>
+
+                </div>
+                <div formArrayName="skill">
+                    <h5>Add Skills</h5>
+                    <div class="row" *ngFor="let skill of skillarr.controls; let i=index">
+                        <div class="col-md-10">
+                            <div class="form-group">
+                                <input [formControlName]="i" type="text" class="form-control">
+                                <strong class="text-danger"
+                        *ngIf="f['skill'].touched && f['skill'].hasError('required')">
+                        skill is required field<sup>*</sup>
+                    </strong>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <button *ngIf="i>0"
+                                (click)="onskillremove(i)"
+                            type="button" class="btn btn-outline-danger">remove</button>
+                        </div>
+
+                    </div>
+                    <button 
+                    [disabled]="skillarr.controls.length>4"
+                    (click)="addskill()" 
+                    type="button" class="btn btn-primary mb-3">add skill</button>
+
+                </div>
+                <button *ngIf="!isinsditmode" 
+                class="btn btn-primary btn-sm btn-block">Add user</button>
+                  <button *ngIf="isinsditmode"
+                  class="btn btn-primary btn-sm btn-block" (click)="onUpdate()">Update user</button>
+            </form>
+        </div>
+    </div>
+</div>

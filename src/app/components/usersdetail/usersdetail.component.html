@@ -1,0 +1,58 @@
+<div class="container">
+    <div class="row">
+        <div class="col-md-4">
+            <mat-card class="shadow-md">
+                <img mat-card-image [src]="ob.profileImg?ob.profileImg : 
+                'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQF02Jj8T2t7PdkytAw42HDuuSz7yXguKn8Lg&s' " [alt]="ob.profileImg">
+
+                <h4 class="font-weight-bold"> {{ob.username}} <small>{{ob.userRole}}</small></h4>
+                <p>{{ob.profileDiscription}}</p>
+                <p class="d-flex justify-content-between">
+                    <button mat-raised-button color="primary" routerLink="edit">Edit</button>
+                    <button mat-raised-button color="warn" (click)=" ondelete(ob)">Delete</button>
+                </p>
+            </mat-card>
+        </div>
+        <div class="col-md-8">
+            <mat-card class="shadow-md user">
+                <h2>Basic Information</h2>
+                <p class="m-2">UserId : {{ob.userId}}</p>
+                <p class="m-2">Experience in Years : {{ob.experienceYears}}</p>
+                <p class="m-2">Status :<span class="badge" [ngClass]="{
+    'badge-success':ob.isactive,
+    'badge-danger':!ob.isactive
+}"> {{ob.userId ? 'Active' :'InActive'}}</span></p>
+            </mat-card>
+            <mat-card class="shadow-md mt-2">
+                   <h2>Skills</h2>
+                <mat-chip-list #chipList aria-label="Fruit selection">
+                    <mat-chip *ngFor="let chi of ob.skill">
+                        {{chi}}
+                    </mat-chip>
+                </mat-chip-list>
+                <!-- <mat-chip-option *ngFor="let chi of ob.skill">{{chi}}</mat-chip-option> -->
+            </mat-card>
+            <mat-card class="shadow-md mt-2">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h2>Current Address</h2>
+                        <p class="mb-2">{{ob.address.current.city}}</p>
+                        <p class="mb-2">{{ob.address.current.country}}</p>
+                        <p class="mb-2">{{ob.address.current.zipcode}}</p>
+                        <p class="mb-2">{{ob.address.current.state}}</p>
+                    </div>
+                    <div class="col-md-6">
+                           <h2>Permanent Address</h2>
+                        <p class="mb-2">{{ob.address.permanent.city}}</p>
+                        <p class="mb-2">{{ob.address.permanent.country}}</p>
+                        <p class="mb-2">{{ob.address.permanent.zipcode}}</p>
+                        <p class="mb-2">{{ob.address.permanent.state}}</p>
+                    </div>
+                </div>
+
+            </mat-card>
+
+        </div>
+    </div>
+
+</div>
