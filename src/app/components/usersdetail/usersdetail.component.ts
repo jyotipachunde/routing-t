@@ -29,14 +29,26 @@ ob!:Iuser
 
   ngOnInit(): void {
   this.routes.snapshot.paramMap.get('userId')
-  this.uid=this.routes.snapshot.paramMap.get('id')!
-  console.log(this.uid)
+  this.routes.params.subscribe(res=>{
+    console.log(res)
+    this.uid=res['id']
+  
+    })
 
-  this.getuserobj()
+
+     this.getuserobj()
+
+  
 
   }
 
-  getuserobj(){
+
+   getuserobj(){
+  this.routes.snapshot.paramMap.get('userId')
+  this.routes.params.subscribe(res=>{
+    console.log(res)
+    this.uid=res['id']
+    console.log(this.uid)
     this.userservice.getuserbyid(this.uid).subscribe({
       next:res=>{
         console.log(res)
@@ -46,7 +58,13 @@ ob!:Iuser
         console.log(err)
       }
     })
-  }
+  })
+}
+
+  
+  
+
+  
    ondelete(ob: Iuser) {
     let config = new MatDialogConfig();
     config.data = `Are you sure to delete this user with id ${this.uid}`;
@@ -59,6 +77,7 @@ ob!:Iuser
         next: res => {
           console.log(res)
           this.router.navigate(['users']);
+          this.userservice.usersub$.next(true)
           this._snackbar.open(`removed successfully successfully ${this.uid}`, 'ok')
 
         },
@@ -69,6 +88,8 @@ ob!:Iuser
 
 
   }
+
+
 
 
   

@@ -1,0 +1,16 @@
+<div class="card mt-3">
+    <div class="card-header">
+       {{obj.name}}
+    </div>
+    <div class="card-body">
+        {{obj.status}} <br>
+        {{obj.canreturn?'Can return':'Cannot return'}}
+
+    </div>
+
+    <div class="card-footer d-flex justify-content-between">
+        <button mat-raised-button color="primary" (click)="edit(obj)">Edit</button>
+        <button mat-raised-button color="warn" (click)="ondelete(obj)">Delete</button>
+
+    </div>
+</div>

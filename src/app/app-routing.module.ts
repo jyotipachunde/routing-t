@@ -4,29 +4,61 @@ import { UsersdashComponent } from './components/usersdash/usersdash.component';
 import { ProductdashComponent } from './components/productdash/productdash.component';
 import { UsersdetailComponent } from './components/usersdetail/usersdetail.component';
 import { UsersformComponent } from './components/usersform/usersform.component';
+import { ProductformComponent } from './components/productform/productform.component';
+import { ProductdetailsComponent } from './components/productdetails/productdetails.component';
+import { HomeComponent } from './components/home/home.component';
+import { FairsComponent } from './components/fairs/fairs.component';
 
 
 const Routes: Routes = [
     {
         path: 'users',
-        component: UsersdashComponent
+        component: UsersdashComponent,
+        children: [
+            {
+                path: 'add',
+                component: UsersformComponent
+            },
+            {
+                path: ':id',
+                component: UsersdetailComponent
+            },
+            {
+                path: ':id/edit',
+                component: UsersformComponent
+            },
+        ]
     },
     {
         path: 'products',
-        component: ProductdashComponent
-    },
-     {
-        path: 'users/add',
-        component: UsersformComponent
+        component: ProductdashComponent,
+        children: [
+            {
+                path: 'add',
+                component: ProductformComponent
+            },
+            {
+                path: ':id',
+                component: ProductdetailsComponent
+            },
+            {
+                path: ':id/edit',
+                component: ProductformComponent
+            }
+        ]
     },
     {
-        path: 'users/:id',
-        component: UsersdetailComponent
+        path: 'home',
+        component: HomeComponent
     },
     {
-        path: 'users/:id/edit',
-        component: UsersformComponent
-    }
+        path: 'fairs',
+        component: FairsComponent
+    },
+    {
+        path: '**',
+        component: HomeComponent
+    },
 ]
 
 

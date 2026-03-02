@@ -19,6 +19,10 @@ import { UsersformComponent } from './components/usersform/usersform.component';
 import { ProductdashComponent } from './components/productdash/productdash.component';
 import { AppRoutingModule } from './app-routing.module';
 import { GetcComponent } from './components/getc/getc.component';
+import { ProductdetailsComponent } from './components/productdetails/productdetails.component';
+import { ProductformComponent } from './components/productform/productform.component';
+import { FairsComponent } from './components/fairs/fairs.component';
+import { HomeComponent } from './components/home/home.component';
 
 @NgModule({
   declarations: [
@@ -28,7 +32,11 @@ import { GetcComponent } from './components/getc/getc.component';
     UsersdetailComponent,
     UsersformComponent,
     ProductdashComponent,
-    GetcComponent
+    GetcComponent,
+    ProductdetailsComponent,
+    ProductformComponent,
+    FairsComponent,
+    HomeComponent
   ],
   imports: [
     BrowserModule,

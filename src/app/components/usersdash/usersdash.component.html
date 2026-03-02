@@ -3,13 +3,21 @@
     <div class="col-12 text-right mb-3">
         <button class="btn btn-primary btn-sm" routerLink="/users/add">Add user</button>
 </div>
+</div>
  <div class="row" >
-     <div class="col-12 mb-3">
+     <div class="col-md-4 mb-3">
     <ul class="list-group d-flex justify-content-center">
-        <li class="list-group-item" *ngFor="let user of arr" [routerLink]="['/users', user.userId]">
+        <li class="list-group-item" routerLinkActive="active"
+        *ngFor="let user of arr" [routerLink]="['/users', user.userId]"  [queryParams]="{ur:user.userRole}">
            {{user.username}}
             {{user.userRole}}
         </li>
     </ul>
     </div>
+    <div class="col-md-8">
+       <router-outlet>
+        </router-outlet>
+
+    </div>
+</div>
 </div>

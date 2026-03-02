@@ -1,1 +1,18 @@
-<p>productdash works!</p>
+<button class="btn btn-primary mb-3 text-right" routerLinkActive="active"
+routerLink="/products/add">Add product</button>
+
+<div class="row">
+    <div class="col-md-4">
+        <ul class="list-group">
+            <li class="list-group-item" routerLinkActive="active"  *ngFor="let p of arr" routerLink="/products/{{p.prodid}}" [queryParams]="{canreturn:p.canreturn}">
+                {{p.name}}</li>
+        </ul>
+
+    </div>
+    <div class="col-md-8">
+        <router-outlet>
+
+        </router-outlet>
+    </div>
+
+</div>

@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import {Iuser} from '../models/users'
-import { Observable, of } from 'rxjs';
+import { BehaviorSubject, Observable, of } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
@@ -59,6 +59,8 @@ export class UsersService {
 
     }
   ]
+
+  usersub$:BehaviorSubject<boolean>=new BehaviorSubject<boolean>(false)
 
   constructor() { }
    

@@ -1,0 +1,27 @@
+<form [formGroup]="prodform" (ngSubmit)="onSubmit()">
+  <div class="form-group">
+    <label for="name">Product Name</label>
+    <input type="text" class="form-control" id="name" formControlName="name">
+  </div>
+  <div class="form-group">
+    <label for="status">Status</label>
+    <select class="form-control" id="status" formControlName="status">Select Status
+      <option value="In-progress">In-progress</option>
+      <option value="Dispatched">Dispatched</option>
+      <option value="Dilivered">Dilivered</option>
+    </select>
+  </div>
+  <div class="form-group">
+    <label for="canreturn">Can Return?</label>
+    <select class="form-control" formControlName="canreturn">
+     <option value="0">No</option>
+      <option value="1">Yes</option>
+      </select>
+    
+  </div>
+  <button *ngIf="!isineditmode"
+  type="submit" class="btn btn-primary btn-block">Submit</button>
+    <button *ngIf="isineditmode" type="button" class="btn btn-primary btn-block" 
+    (click)="onUpdate()">Update</button>
+
+</form>
